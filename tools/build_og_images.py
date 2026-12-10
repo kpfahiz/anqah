@@ -21,6 +21,8 @@ CARDS = [
      'Billing that works without internet', 'products/sello-lite/sello-lite-sell.webp'),
     ('og-sello-retail.jpg', 'RETAIL POS · WINDOWS · ANDROID · iOS', ['SELLO Retail'],
      'Barcode & QR labels · WhatsApp bills · works offline', 'products/sello-retail/win-billing-device.webp'),
+    ('og-tapin.jpg', 'TIME ATTENDANCE · CARD · PHONE · FACE', ['TapIn'],
+     'Late, absent & worked hours · PDF & Excel', 'products/tapin/tapin-hero.webp'),
     ('og-automatic-bell.jpg', 'IOT · SCHOOL AUTOMATION', ['Automatic', 'School Bell'],
      'Scheduled bells, controlled from your phone', 'products/automatic-bell/bell-system-steel.webp'),
     ('og-water-monitoring.jpg', 'IOT · TANK MONITORING', ['Water Level', 'Monitoring'],

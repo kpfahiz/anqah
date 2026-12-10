@@ -25,6 +25,7 @@ PAGES = {
                              *sorted(f'images/products/pos-hardware/{p.name}' for p in (ROOT / 'images/products/pos-hardware').glob('*.jpg'))],
     'products/sello-lite.html': ['images/og/og-sello-lite.jpg', 'images/products/sello-lite-logo.png', *images('sello-lite')],
     'products/sello-retail.html': ['images/og/og-sello-retail.jpg', 'images/products/sello-retail-logo.png', *images('sello-retail')],
+    'products/tapin.html': ['images/og/og-tapin.jpg', 'images/products/tapin-logo.png', 'images/products/tapin/tapin-hero.webp'],
     'products/automatic-bell.html': ['images/og/og-automatic-bell.jpg', *images('automatic-bell')],
     'products/water-monitoring.html': ['images/og/og-water-monitoring.jpg'],
     'blog/': [],

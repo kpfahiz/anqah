@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from product_content_ar import AR, UI
 from product_sello_retail import SELLO_RETAIL, SELLO_RETAIL_AR
+from product_tapin import TAPIN, TAPIN_AR
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://www.anqah.com'
@@ -171,6 +172,7 @@ PRODUCTS = [
         ],
     },
     SELLO_RETAIL,
+    TAPIN,
     {
         'slug': 'automatic-bell',
         'seo': {
@@ -301,6 +303,7 @@ PRODUCTS = [
 
 
 AR['sello-retail'] = SELLO_RETAIL_AR
+AR['tapin'] = TAPIN_AR
 
 # Reuse the exact WhatsApp icon from the home page
 WA_ICON = re.search(r'class="fab-wa".*?(<svg.*?</svg>)', (ROOT / 'index.html').read_text(encoding='utf-8'), re.S).group(1)
@@ -584,6 +587,47 @@ def network_section(p, n, lang, root):
 '''
 
 
+def scroll_section(p, n, lang, root):
+    """Scroll-driven frame sequence (Blender renders): a sticky canvas scrubs through the frames as you scroll,
+    with a headline per story beat and live counters (clock, totals) that run with the scroll.
+    Without JS or with reduced motion it shows one still per beat, with the counters at their final values."""
+    d = p['scroll']
+    t = UI[lang]
+    seq = f'{root}images/products/{p["slug"]}/seq'
+    enquire = wa_link(unescape(t['wa_msg'].format(name=p['name'])))
+
+    def fmt(v, kind):
+        if kind == 'clock':
+            return f'{int(v) // 60:02d}:{int(v) % 60:02d}'
+        return f'{v:,}' + {'pct': '%', 'h': ' h'}.get(kind, '')
+
+    def stats(items):
+        if not items:
+            return ''
+        return '<dl class="sc-stats">' + ''.join(
+            f'<div class="sc-stat" data-a="{a}" data-b="{b}" data-fmt="{k}"><dt>{label}</dt><dd>{fmt(b, k)}</dd></div>'
+            for label, a, b, k in items) + '</dl>'
+
+    beats = ''.join(
+        f'<li class="sc-beat" data-from="{a}" data-to="{b}"><img class="sc-still" src="{seq}/1280/f{(a + b) // 2:03d}.webp" '
+        f'alt="{text_only(head)}" width="1280" height="720" loading="lazy"><div class="sc-copy"><span class="tag">{tag}</span>'
+        f'<h3>{head}</h3><p>{body}</p>{stats(st)}'
+        + (f'<a href="{enquire}" target="_blank" rel="noopener" class="btn btn-accent sc-cta">{t["enquire"]} '
+           f'<span class="arr">&rarr;</span></a>' if cta else '')
+        + '</div></li>'
+        for a, b, tag, head, body, st, cta in d['beats'])
+    return f'''
+        <section class="scrolly" data-frames="{d['frames']}" data-seq="{seq}/" style="--beats:{len(d['beats'])}">
+            <div class="sc-sticky">
+                <canvas class="sc-canvas" role="img" aria-label="{d['aria']}"></canvas>
+                <header class="sc-head"><span class="num">// {n()}</span><h2>{d['title']}</h2><p>{d['intro']}</p></header>
+                <ol class="sc-beats">{beats}</ol>
+                <div class="sc-bar" aria-hidden="true"><i></i></div>
+            </div>
+        </section>
+'''
+
+
 def page(base, lang):
     p = localize(base, lang)
     t = UI[lang]
@@ -601,7 +645,7 @@ def page(base, lang):
     elif p.get('hero_img'):
         hero_visual = (f'<figure class="pd-stage hero-frame hud pd-photo"><span class="corner tl">{p["slug"].upper()}</span>'
                        f'<span class="corner tr">{p.get("hero_tag", "")}</span>'
-                       f'<img src="{root}images/products/{p["slug"]}/{p["hero_img"]}" alt="{name} on a POS terminal" width="1200" height="900"></figure>')
+                       f'<img src="{root}images/products/{p["slug"]}/{p["hero_img"]}" alt="{p.get("hero_alt") or name + " on a POS terminal"}" width="1200" height="900"></figure>')
     else:
         hero_visual = (f'<figure class="pd-stage hero-frame hud"><span class="corner tl">{p["slug"].upper()}</span>'
                        f'<span class="corner tr">3D // LIVE</span>'
@@ -718,7 +762,7 @@ def page(base, lang):
         </section>
 
         <section class="facts" aria-label="{t['facts']}">{facts}</section>
-{gallery}
+{scroll_section(p, n, lang, root) if p.get('scroll') else ''}{gallery}
         <section class="section">
             <header class="sec-head reveal"><span class="num">// {n()}</span><div><h2>{t['why'].format(name=name)}</h2></div></header>
             <div class="pd-two reveal">

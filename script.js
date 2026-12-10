@@ -186,4 +186,104 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Scroll story: scrubs a Blender-rendered frame sequence on a sticky canvas as the section scrolls by.
+    // Frames load in a coarse-to-fine order (every 16th, then 8th, ...) so scrubbing works before all are in.
+    document.querySelectorAll('.scrolly').forEach(el => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const N = +el.dataset.frames;
+        const canvas = el.querySelector('.sc-canvas');
+        const ctx = canvas.getContext('2d');
+        const beats = [...el.querySelectorAll('.sc-beat')];
+        const small = Math.min(screen.width, screen.height) < 700 || (navigator.connection && navigator.connection.saveData);
+        const base = el.dataset.seq + (small ? '720/' : '1280/');
+        const frames = new Array(N);
+        let current = -1, want = 0, queued = false;
+
+        const order = [];
+        for (let stepN = 16; stepN >= 1; stepN /= 2)
+            for (let i = 0; i < N; i += stepN) if (!order.includes(i)) order.push(i);
+        let next = 0, inflight = 0;
+        const pump = () => {
+            while (inflight < 6 && next < order.length) {
+                const i = order[next++], img = new Image();
+                inflight++;
+                img.decoding = 'async';
+                img.onload = () => { frames[i] = img; inflight--; if (Math.abs(i - want) < Math.abs(current - want) || current < 0) draw(); pump(); };
+                img.onerror = () => { inflight--; pump(); };
+                img.src = `${base}f${String(i + 1).padStart(3, '0')}.webp`;
+            }
+        };
+
+        const nearest = i => {
+            for (let d = 0; d < N; d++) {
+                if (frames[i - d]) return i - d;
+                if (frames[i + d]) return i + d;
+            }
+            return -1;
+        };
+        const size = () => {
+            const r = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(canvas.clientWidth * r);
+            canvas.height = Math.round(canvas.clientHeight * r);
+            current = -1;
+            draw();
+        };
+        const draw = () => {
+            const i = nearest(want);
+            if (i < 0 || (i === current)) return;
+            const img = frames[i], cw = canvas.width, ch = canvas.height;
+            if (cw / ch >= 1.25) {  // landscape: cover-fit, captions sit on the dark wall to the left
+                const s = Math.max(cw / img.width, ch / img.height), w = img.width * s, h = img.height * s;
+                ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+            } else {  // square / portrait: render in the upper part, centred on the terminal, captions below
+                const s = Math.max(ch * 0.6 / img.height, cw / img.width), w = img.width * s, h = img.height * s;
+                const x = Math.min(0, Math.max(cw - w, cw * 0.5 - w * 0.58)), y = Math.round(ch * 0.08);
+                ctx.fillStyle = '#060708';
+                ctx.fillRect(0, 0, cw, ch);
+                ctx.drawImage(img, x, y, w, h);
+                const fade = (y0, y1) => {
+                    const g = ctx.createLinearGradient(0, y0, 0, y1);
+                    g.addColorStop(0, 'rgba(6,7,8,0)');
+                    g.addColorStop(1, 'rgba(6,7,8,1)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(0, Math.min(y0, y1), cw, Math.abs(y1 - y0));
+                };
+                fade(y + h * 0.78, y + h);
+                fade(y + h * 0.18, y);
+            }
+            current = i;
+        };
+        const update = () => {
+            queued = false;
+            const r = el.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)));
+            want = Math.round(p * (N - 1));
+            el.style.setProperty('--p', p.toFixed(4));
+            el.classList.toggle('is-past', want > 12);
+            const f = want + 1;
+            beats.forEach(b => {
+                const from = +b.dataset.from, to = +b.dataset.to, on = f >= from && f <= to;
+                b.classList.toggle('is-on', on);
+                if (!on) return;
+                // counters run from a to b across the beat (clock in minutes, totals, %, hours)
+                const k = Math.min(1, Math.max(0, (f - from) / Math.max(1, to - from - 4)));
+                b.querySelectorAll('.sc-stat').forEach(s => {
+                    const v = Math.round(+s.dataset.a + (+s.dataset.b - +s.dataset.a) * k), kind = s.dataset.fmt;
+                    s.lastElementChild.textContent = kind === 'clock'
+                        ? `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`
+                        : v.toLocaleString('en-US') + (kind === 'pct' ? '%' : kind === 'h' ? ' h' : '');
+                });
+            });
+            draw();
+        };
+        const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+
+        el.classList.add('is-live');
+        size();
+        pump();
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', () => { size(); update(); });
+    });
+
 });
