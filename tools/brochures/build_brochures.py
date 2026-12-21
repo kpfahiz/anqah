@@ -524,7 +524,7 @@ def bell():
         <p class="lead" style="margin-bottom:6mm">{tr('Real screens from the School Bell app.', 'شاشات حقيقية من تطبيق جرس المدرسة.')}</p>
         <div class="phones3">{phones}</div>''', 4, p['name']),
         features_page(p, 5, tr('04 &middot; Capabilities', '04 &middot; الإمكانات'), extra=extra),
-        closing(p, 6),
+        closing(p, 6, faq_max=5),
     ]
     return html_doc(tr('Automatic Bell - Product Brochure', 'الجرس الآلي - كتيّب المنتج'), ''.join(pages))
 
