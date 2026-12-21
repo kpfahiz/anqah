@@ -21,8 +21,8 @@ PRODUCTS = [
     {
         'slug': 'sello',
         'seo': {
-            'title': 'SELLO POS System &amp; POS Machines for Retail &amp; Restaurants | UAE, KSA, India',
-            'description': 'Complete POS systems for shops, restaurants &amp; cafés in UAE, Saudi Arabia &amp; India: POS machines, printers and cash drawers with SELLO software &mdash; billing, inventory, kitchen display and VAT/GST.',
+            'title': 'POS System for Shops &amp; Restaurants, Works Offline | SELLO',
+            'description': 'POS system for shops, restaurants &amp; cafés that bills without internet: stock, kitchen display, VAT/GST and POS machines. UAE, KSA &amp; India. Ask for a demo.',
             'keywords': 'POS software UAE, POS system Saudi Arabia, POS software India, POS machine Abu Dhabi, POS machine Dubai, POS hardware UAE, receipt printer, cash drawer, touch POS terminal, restaurant POS, retail POS, billing software, inventory software, kitchen display system, offline POS, SELLO',
             'og': 'og-sello.jpg', 'app': ('BusinessApplication', 'Windows, Web'),
         },
@@ -101,8 +101,8 @@ PRODUCTS = [
     {
         'slug': 'sello-lite',
         'seo': {
-            'title': 'SELLO Lite Offline Mobile POS App | UAE, KSA, India',
-            'description': 'Offline mobile POS app for restaurants, cafés &amp; small shops in UAE, Saudi Arabia &amp; India: billing, portions, split payments, taxes and reports. Arabic &amp; English.',
+            'title': 'Offline POS App for Android, 7-Day Free Trial | SELLO Lite',
+            'description': 'Android POS app for cafés &amp; small shops that sells without internet: portions, split payments, taxes, reports. Arabic &amp; English. UAE, KSA &amp; India.',
             'keywords': 'mobile POS app, offline POS app, POS app UAE, POS app Saudi Arabia, billing app India, restaurant billing app, Arabic POS app, Android POS, SELLO Lite',
             'og': 'og-sello-lite.jpg', 'app': ('BusinessApplication', 'Android'),
         },

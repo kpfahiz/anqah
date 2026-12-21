@@ -11,8 +11,8 @@ The scroll story (`scroll`) plays Blender renders from images/products/tapin/seq
 TAPIN = {
     'slug': 'tapin',
     'seo': {
-        'title': 'TapIn Time Attendance System | Card, Phone, Face &amp; Fingerprint | UAE, KSA, India',
-        'description': 'TapIn attendance system for offices, schools and factories in UAE, Saudi Arabia &amp; India: punch in with an ID card, phone, QR, face or fingerprint &mdash; with late, absent and worked-hours reports in PDF &amp; Excel.',
+        'title': 'Attendance System: Card, Face or Fingerprint | TapIn',
+        'description': 'Staff punch in by card, phone, QR, face or fingerprint. See late, absent and worked hours in PDF &amp; Excel. For offices, schools &amp; factories in UAE, KSA &amp; India.',
         'keywords': 'time attendance system UAE, attendance system Saudi Arabia, attendance machine India, NFC attendance system, RFID attendance, card attendance machine, face recognition attendance, fingerprint attendance machine, QR attendance, school attendance system, student attendance, staff attendance software, employee attendance UAE, biometric attendance Dubai, attendance report Excel, late arrival tracking, TapIn',
         'og': 'og-tapin.jpg', 'app': None,  # platforms not confirmed: marked up as an installed Service
     },

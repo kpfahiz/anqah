@@ -7,8 +7,8 @@ Not claimed: the Head Office phone app (not built yet) or ZATCA certification (t
 SELLO_RETAIL = {
     'slug': 'sello-retail',
     'seo': {
-        'title': 'SELLO Retail POS for Retail Shops &amp; Supermarkets | Windows, Android &amp; iOS | UAE, KSA, India',
-        'description': 'SELLO Retail: offline POS and inventory for retail shops and supermarkets on Windows, Android and iOS &mdash; with Back Office for multi-counter shops, Head Office for many shops, CRM, WhatsApp bills and GST &amp; VAT.',
+        'title': 'Supermarket &amp; Retail POS, Works Offline | SELLO Retail',
+        'description': 'Offline POS and stock control for shops &amp; supermarkets on Windows, Android &amp; iOS, from one counter to many shops. UAE, KSA &amp; India. Ask for a demo.',
         'keywords': 'retail POS software, supermarket POS UAE, retail shop billing software, barcode label printing software, QR code labels, bulk product import, WhatsApp bill software, iPad POS app, iOS POS app, grocery billing software India, retail billing software Saudi Arabia, barcode billing software, GST billing software, VAT POS UAE, POS for Windows, Android POS app, inventory software, multi-store POS, multi-branch POS software, '
                     'head office POS software, back office POS, POS with CRM, quotation and invoice software, payroll software for shops, SELLO Retail',
         'og': 'og-sello-retail.jpg', 'app': ('BusinessApplication', 'Windows, Android, iOS'),

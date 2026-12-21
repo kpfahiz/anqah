@@ -55,7 +55,7 @@ SERVICES = [
         'en': {
             'name': 'Mobile App Development',
             'title': 'Mobile App Development Company in UAE, KSA &amp; India | Anqah Tech',
-            'description': 'Android and iOS app development in Abu Dhabi, Dubai, Riyadh and India: native and cross-platform apps with Flutter and React Native, including offline-first business apps.',
+            'description': 'Android and iOS app development in the UAE, Saudi Arabia and India: Flutter and React Native apps for business, including apps that work offline.',
             'keywords': 'mobile app development UAE, app development Abu Dhabi, app developers Dubai, app development Saudi Arabia, Flutter developers, React Native app, Android app development India',
             'h1': 'Mobile app development',
             'lead': 'Android and iOS apps for businesses &mdash; from customer apps to offline-first tools your staff use every day. We build and ship our own apps, like SELLO Lite and the School Bell app.',
@@ -145,7 +145,7 @@ SERVICES = [
         'en': {
             'name': 'POS Systems &amp; Business Solutions',
             'title': 'POS Systems for Retail &amp; Restaurants in UAE, KSA &amp; India | Anqah Tech',
-            'description': 'Complete POS systems for supermarkets, shops, restaurants and cafés in the UAE, Saudi Arabia and India: SELLO software, POS machines, VAT/GST setup, installation and support.',
+            'description': 'POS systems for supermarkets, shops, restaurants and cafés in UAE, KSA &amp; India: software, POS machines, VAT/GST setup, installation and support.',
             'keywords': 'POS system UAE, POS system Abu Dhabi, POS system Dubai, restaurant POS UAE, retail POS system, POS system Saudi Arabia, billing software India, cashier system, ERP for retail',
             'h1': 'POS systems &amp; business solutions',
             'lead': 'Complete point-of-sale systems for retail stores, supermarkets, restaurants and caf&eacute;s &mdash; our own SELLO software with the POS hardware, set up for your taxes and supported locally.',
@@ -235,7 +235,7 @@ SERVICES = [
         'en': {
             'name': 'CCTV Installation &amp; Service',
             'title': 'CCTV Installation in Abu Dhabi, Dubai &amp; UAE | Anqah Tech',
-            'description': 'CCTV camera installation, upgrades and maintenance for homes, villas, shops, offices and warehouses in Abu Dhabi, Dubai and across the UAE, with remote viewing on your phone.',
+            'description': 'CCTV installation, upgrades and maintenance for homes, shops, offices and warehouses in Abu Dhabi, Dubai and the UAE. Watch your cameras on your phone.',
             'keywords': 'CCTV installation Abu Dhabi, CCTV installation Dubai, CCTV company UAE, security camera installation, IP camera installation UAE, CCTV for villa, CCTV maintenance Abu Dhabi',
             'h1': 'CCTV installation &amp; service',
             'lead': 'Security camera systems for homes, villas, shops, offices and warehouses &mdash; designed for your site, installed neatly and viewable from your phone.',
@@ -370,7 +370,7 @@ SERVICES = [
         'en': {
             'name': 'Home, Gate &amp; AC Automation',
             'title': 'Smart Home, Gate &amp; AC Automation in Abu Dhabi, Dubai &amp; UAE | Anqah Tech',
-            'description': 'Smart home automation for villas and apartments in Abu Dhabi, Dubai and the UAE: automatic gates, AC control, smart lighting, sensors and water tank monitoring, controlled from your phone.',
+            'description': 'Control gates, AC, lights and sensors from your phone. Smart home automation for villas and apartments in Abu Dhabi, Dubai and across the UAE.',
             'keywords': 'home automation Abu Dhabi, smart home Dubai, villa automation UAE, automatic gate installation Abu Dhabi, AC automation, smart lighting UAE, IoT home automation',
             'h1': 'Home, gate &amp; AC automation',
             'lead': 'Control your villa from your phone &mdash; gates, air conditioning, lights and sensors, plus water tank monitoring that warns you before the tank runs dry or overflows.',
@@ -505,7 +505,7 @@ SERVICES = [
         'en': {
             'name': 'Annual Maintenance Contracts',
             'title': 'IT, CCTV &amp; Network Annual Maintenance Contracts (AMC) in Abu Dhabi &amp; UAE | Anqah Tech',
-            'description': 'Annual maintenance contracts for IT, CCTV, networks, POS systems and automation in Abu Dhabi, Dubai and across the UAE: preventive visits, on-site support and priority response.',
+            'description': 'Annual maintenance contracts for IT, CCTV, networks and POS in Abu Dhabi, Dubai and the UAE: preventive visits, on-site support and priority response.',
             'keywords': 'AMC Abu Dhabi, IT AMC UAE, CCTV maintenance contract Abu Dhabi, network maintenance Dubai, POS maintenance UAE, annual maintenance contract IT',
             'h1': 'Annual maintenance contracts',
             'lead': 'Keep your IT, CCTV, network, POS and automation running &mdash; with planned preventive visits and on-site support when something goes wrong.',
@@ -552,8 +552,8 @@ POS_MACHINES = {
     'slug': 'pos-machines', 'region': 'all', 'related': 'sello',
     'en': {
         'name': 'POS Machines',
-        'title': 'POS Machines &amp; Hardware for Shops &amp; Restaurants in UAE, KSA &amp; India | Anqah Tech',
-        'description': 'Buy complete POS machines in Abu Dhabi, Dubai, Riyadh and India: touch POS terminals, tablets, receipt printers, cash drawers and kitchen displays with SELLO software, installed and supported.',
+        'title': 'POS Machines in UAE, KSA &amp; India, Installed | Anqah Tech',
+        'description': 'POS machines for shops &amp; restaurants: touch terminals, receipt printers and cash drawers with SELLO software, installed and supported. Get a quote on WhatsApp.',
         'keywords': 'POS machine UAE, POS machine Abu Dhabi, POS machine Dubai, buy POS system UAE, POS hardware UAE, touch POS terminal, receipt printer UAE, cash drawer, POS machine Saudi Arabia, billing machine India',
         'h1': 'POS machines &amp; hardware',
         'lead': 'Complete POS machines for shops, supermarkets, restaurants and caf&eacute;s &mdash; the hardware plus our SELLO software, installed, set up for your taxes and supported by one supplier.',
@@ -606,7 +606,7 @@ UI = {
         'wa': "Hello Anqah Tech, I'm interested in {name}. Please share more details.", 'quote': 'Get a quote',
         'other': 'Other services', 'all': 'All services',
         'hub_title': 'IT, Security, POS &amp; Automation Services in UAE, KSA &amp; India | Anqah Tech',
-        'hub_desc': 'Anqah Tech services: web and app development, digital marketing, POS systems and machines, IT infrastructure, CCTV, access control, networks, automation, electrical and AMC.',
+        'hub_desc': 'Web and app development, POS systems, CCTV, access control, networks, IT support, automation and maintenance from one team in the UAE, KSA &amp; India.',
         'hub_h1': 'Our services', 'hub_lead': 'Software, security and automation for businesses, schools and homes &mdash; designed, installed and supported by one team in Abu Dhabi.',
         'hw_h': 'POS hardware we supply', 'pk_h': 'POS packages', 'incl': 'Every POS package includes',
         'hw_link': 'POS machines &amp; hardware',
