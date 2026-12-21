@@ -182,6 +182,7 @@ PRODUCTS = [
             'og': 'og-automatic-bell.jpg', 'app': None,
         },
         'name': 'Automatic Bell',
+        'heading': 'Automatic School Bell System',  # page h1 and link text; `name` stays the short product name
         'brochure': ('Anqah-Automatic-Bell-Brochure.pdf', '1.0 MB'),
         'audience': ['Schools', 'Colleges', 'Hostels', 'Madrasas', 'Training centres', 'Factories', 'Offices'],
         'category': 'IoT &middot; School Automation',
@@ -205,7 +206,7 @@ PRODUCTS = [
             ('Holidays', 'bell-app-holidays.webp', 'Skip holidays and exam days',
              'Add dates once and the bell stays silent on those days, then carries on as normal.',
              ['Pick dates from a calendar', 'Remove a holiday in one tap', 'No rewiring or reprogramming']),
-            ('Settings', 'bell-app-settings.webp', 'Connect to the school WiFi',
+            ('Settings', 'bell-app-settings.webp', 'Connect the bell system to the school WiFi',
              'Point the app at the controller, test the connection and join it to the school network.',
              ['Device address or setup hotspot', 'Test connection', 'WiFi setup with save &amp; restart']),
         ],
@@ -217,12 +218,12 @@ PRODUCTS = [
              'Upcoming bells on the phone, the full timetable on the dashboard, and a manual trigger whenever you need it.'),
         ],
         'terminal': 'bell.schedule load timetable.json|bell.holidays add 2026-12-02|bell.ring --manual',
-        'statement': 'A WiFi school bell controller that rings automatically on a preset schedule, skips weekends and '
+        'statement': 'A WiFi school bell system that rings automatically on a preset schedule, skips weekends and '
                      'holidays on its own, and is managed from a mobile app.',
         'facts': [('10', 'Scheduled bells per day'), ('RTC', 'Keeps time through outages'), ('WiFi', 'App control on the local network'), ('0', 'Cloud services needed')],
         'problem': 'Schools still depend on staff ringing the bell by hand, or on mechanical timers that can&rsquo;t skip '
                    'holidays, adjust for exam days, or be changed without visiting the control box.',
-        'solution': 'A relay wired into the bell&rsquo;s power circuit, controlled by an ESP32 with a real-time clock for '
+        'solution': 'Our automatic bell system uses a relay wired into the bell&rsquo;s power circuit, controlled by an ESP32 with a real-time clock for '
                     'accurate offline timekeeping, plus a mobile app that manages schedules, holidays and manual rings over '
                     'the school network.',
         'features': [
@@ -239,9 +240,10 @@ PRODUCTS = [
             'Schedules, holidays and WiFi settings are managed from the companion app.',
         ],
         'use_cases': ['Period and break bells without staff ringing them', 'Skipping bells on public holidays and exam days',
-                      'Ringing manually for assemblies, drills or unscheduled events'],
+                      'Ringing manually for assemblies, drills or unscheduled events',
+                      'Factory bell system for shift changes and breaks'],
         'benefits': ['No more missed or late bells', 'Timetable changes from a phone &mdash; no rewiring or reprogramming',
-                     'Keeps ringing on time through power cuts and WiFi outages'],
+                     'Keeps accurate time through power cuts and WiFi outages'],
         'tech': 'ESP32 microcontroller running Arduino-based firmware, a DS3231 real-time clock module, and a relay wired in '
                 'series with the bell&rsquo;s power feed. The ESP32 serves a local HTTP API on the school WiFi, and a Flutter '
                 'mobile app manages schedules, weekday and holiday exclusions, and device settings.',
@@ -250,6 +252,12 @@ PRODUCTS = [
         'faq': [
             ('Does it work if the WiFi goes down?', 'Yes. The real-time clock keeps accurate time on its own, so scheduled bells keep ringing.'),
             ('Can school staff change the schedule?', 'Yes. Schedules, holidays and settings are all managed from the mobile app &mdash; no electrician needed after installation.'),
+            ('Can the bell system use our existing school bell?', 'In most cases, yes. The controller switches your existing bell through a relay wired into its power circuit. Tell us which bell you have and we will confirm that it is suitable.'),
+            ('How is the automatic school bell system installed?', 'We mount the controller near your existing bell, wire it into the bell&rsquo;s power circuit, join it to the school WiFi and enter your timetable. After that, changes are made from the app.'),
+            ('What happens during a power cut?', 'The real-time clock keeps the correct time and the schedule stays saved on the controller. The bell itself needs power to ring, so scheduled ringing carries on once power is back.'),
+            ('Can it ring bells in more than one building?', 'That depends on how your bells are wired. Tell us how many buildings and bells you have and we will recommend a suitable setup.'),
+            ('Can factories and offices use it?', 'Yes. The same bell system can ring for shift changes, breaks and meal times, with up to 10 scheduled bells a day.'),
+            ('How much does a school bell system cost?', 'The price depends on your existing bell, the wiring and the size of the site. Contact us with these details for a quote.'),
         ],
     },
     {
@@ -666,7 +674,7 @@ def page(base, lang):
     privacy = f'<div class="pd-panel"><h3>{t["privacy"]}</h3><p>{p["privacy"]}</p></div>' if p['privacy'] else ''
     others = ''.join(
         f'<a class="pd-other hud" href="{o["slug"]}.html">{logo_tile(o, root, lang, "pd-other-logo")}'
-        f'<span><small>{o["category"]}</small><b>{o["name"]}</b></span><span class="arr">&rarr;</span></a>'
+        f'<span><small>{o["category"]}</small><b>{o.get("heading", o["name"])}</b></span><span class="arr">&rarr;</span></a>'
         for o in (localize(x, lang) for x in PRODUCTS) if o['slug'] != p['slug'])
     counter = iter(range(1, 20))
     n = lambda: f'{next(counter):02d}'
@@ -674,7 +682,7 @@ def page(base, lang):
         fn(p, n, lang, root) for key, fn in (('gallery', gallery_section), ('platforms', platforms_section), ('hardware', hardware_section), ('tabs', tabs_section), ('photos', photos_section)) if p.get(key))
     seo = p['seo']
     title = unescape(seo['title'])
-    desc = seo['description']
+    desc = unescape(seo['description'])  # escaped again on output
     image = f'{SITE}/images/og/{seo["og"]}'
     ld = json.dumps(structured_data(p, lang, url, image), ensure_ascii=False, indent=2)
     hreflang = '\n'.join(
@@ -745,7 +753,7 @@ def page(base, lang):
                     {logo_tile(p, root, lang)}
                     <div><span class="tag">{p["category"]}</span>{status}</div>
                 </div>
-                <h1>{name}</h1>
+                <h1>{p.get('heading', name)}</h1>
                 <p class="lead">{p["statement"]}</p>
                 {audience}
                 <div class="hero-actions">

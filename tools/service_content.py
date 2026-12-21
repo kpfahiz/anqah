@@ -468,7 +468,7 @@ SERVICES = [
                 ('Wiring &amp; points', 'New points, rewiring and circuits for homes, villas and offices.'),
                 ('Sensor installation', 'Motion, light and occupancy sensors that switch lights and loads automatically.'),
                 ('Smart switches', 'Switches and relays that can be controlled from your phone.'),
-                ('Automation wiring', 'Wiring for gates, AC control, bells and other automated systems.'),
+                ('Automation wiring', 'Wiring for gates, AC control, <a href="../products/automatic-bell.html">automatic bell systems</a> and other automated systems.'),
                 ('Fault finding', 'Tracing and fixing tripping circuits and electrical faults.'),
                 ('Maintenance', 'Planned checks and repairs under an annual maintenance contract.'),
             ],

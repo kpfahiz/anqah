@@ -657,6 +657,7 @@ footer { margin-top: 130px; border-top: 1px solid var(--line); background: var(-
 .sv-card .i { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
 .sv-card h3 { font-size: 1.15rem; text-transform: uppercase; }
 .sv-card p { color: var(--muted); font-size: 0.93rem; }
+.sv-card p a, .bl-body p a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .sv-link { color: inherit; }
 .sv-link:hover { border-color: var(--accent); background: var(--panel-2); }
 .sv-link p { flex: 1; }

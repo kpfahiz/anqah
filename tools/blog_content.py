@@ -92,13 +92,13 @@ ARTICLES = [
             'keywords': 'automatic school bell, school bell system, school bell timer, automatic bell for schools UAE, school bell Saudi Arabia, period bell system, bell scheduler',
             'intro': 'Ringing period bells by hand ties up staff and leads to missed or late bells. An automatic bell controller rings on a timetable, skips holidays and can still be rung manually. Here is how they work and what to look for.',
             'sections': [
-                ('How an automatic bell works', '<p>A small controller is wired into the existing bell circuit through a relay. It keeps time with a real-time clock, checks the saved timetable every minute, and switches the bell on for a set number of seconds when a period starts.</p>'),
+                ('How an automatic bell works', '<p>In an <a href="../products/automatic-bell.html">automatic school bell system</a>, a small controller is wired into the existing bell circuit through a relay. It keeps time with a real-time clock, checks the saved timetable every minute, and switches the bell on for a set number of seconds when a period starts.</p>'),
                 ('Features that matter', '<ul><li><strong>Daily timetable</strong> with enough bells for every period and break</li><li><strong>Weekends and holidays</strong> skipped automatically, including exam days</li><li><strong>Manual ring</strong> for assemblies, drills and emergencies</li><li><strong>Accurate offline timekeeping</strong> so power or WiFi cuts don&rsquo;t shift the schedule</li><li><strong>Phone app control</strong> so staff can change times without an electrician</li></ul>'),
                 ('Wired timers vs app-controlled bells', '<p>Mechanical or basic digital timers need someone at the control box to change them and can&rsquo;t skip holidays. App-controlled systems let an administrator update the timetable, holidays and ring length from a phone, and see the next bell at a glance.</p>'),
                 ('Installation', '<p>Installation usually means mounting the controller near the existing bell, wiring it into the bell&rsquo;s power circuit, joining it to the school WiFi and entering the timetable. After that, all changes are made from the app.</p>'),
                 ('Not just schools', '<p>Factories, workshops and training centres use the same systems for shift changes and breaks.</p>'),
             ],
-            'cta': 'See how our Automatic Bell works, with real screens from the app.',
+            'cta': 'See how our automatic school bell system works, with real screens from the app.',
         },
         'ar': {
             'title': 'أنظمة جرس المدرسة الآلي: دليل عملي للمدارس',
