@@ -5,9 +5,12 @@ title, description, keywords, intro and sections (heading, html).
 Keep claims factual: describe what to look for; never claim certifications we haven't confirmed.
 """
 
+from blog_guides_2 import GUIDES_2
+
 ARTICLES = [
     {
         'slug': 'restaurant-pos-system-uae',
+        'also': ['sello-lite'],
         'date': '2026-10-04',
         'product': 'sello',
         'en': {
@@ -51,6 +54,7 @@ ARTICLES = [
         'product': 'sello',
         'en': {
             'title': 'POS Software in Saudi Arabia: VAT, E-Invoicing and What to Check',
+            'seo_title': 'POS Software in Saudi Arabia: VAT &amp; E-Invoicing',
             'description': 'Choosing a POS system for a shop or restaurant in Riyadh, Jeddah or Dammam? What to check on 15% VAT, ZATCA e-invoicing, Arabic, offline billing and support.',
             'keywords': 'POS system Saudi Arabia, POS software KSA, POS Riyadh, POS Jeddah, cashier software Saudi, VAT POS Saudi Arabia, e-invoicing POS, Arabic POS',
             'intro': 'Saudi Arabia has its own rules for shops and restaurants: 15% VAT, mandatory electronic invoicing, and customers who expect Arabic. Here is what to check before you sign up for a POS in Riyadh, Jeddah, Dammam or anywhere in the Kingdom.',
@@ -67,6 +71,7 @@ ARTICLES = [
         },
         'ar': {
             'title': 'برنامج كاشير في السعودية: ضريبة القيمة المضافة والفوترة الإلكترونية وما يجب التحقق منه',
+            'seo_title': 'برنامج كاشير في السعودية: الضريبة والفوترة الإلكترونية',
             'description': 'تختار نظام نقاط بيع لمتجر أو مطعم في الرياض أو جدة أو الدمام؟ ما يجب التحقق منه في ضريبة 15% والفوترة الإلكترونية (فاتورة) والعربية والفوترة دون إنترنت والدعم.',
             'keywords': 'برنامج كاشير السعودية, نظام نقاط البيع السعودية, برنامج كاشير الرياض, برنامج كاشير جدة, الفوترة الإلكترونية, فاتورة هيئة الزكاة, ضريبة القيمة المضافة 15%',
             'intro': 'للمتاجر والمطاعم في السعودية متطلبات خاصة: ضريبة قيمة مضافة 15%، وفوترة إلكترونية إلزامية، وعملاء يتوقعون اللغة العربية. إليك ما يجب التحقق منه قبل الاشتراك في نظام كاشير في الرياض أو جدة أو الدمام أو أي مكان في المملكة.',
@@ -88,6 +93,7 @@ ARTICLES = [
         'product': 'automatic-bell',
         'en': {
             'title': 'Automatic School Bell Systems: A Practical Guide for Schools',
+            'seo_title': 'Automatic School Bell Systems: A Guide for Schools',
             'description': 'How automatic school bells work, what features matter (timetables, holidays, manual ring, offline timekeeping) and how to choose one for your school or factory.',
             'keywords': 'automatic school bell, school bell system, school bell timer, automatic bell for schools UAE, school bell Saudi Arabia, period bell system, bell scheduler',
             'intro': 'Ringing period bells by hand ties up staff and leads to missed or late bells. An automatic bell controller rings on a timetable, skips holidays and can still be rung manually. Here is how they work and what to look for.',
@@ -121,6 +127,7 @@ ARTICLES = [
         'product': 'water-monitoring',
         'en': {
             'title': 'Water Tank Overflow and Low-Level Alarms: How Tank Monitoring Works',
+            'seo_title': 'Water Tank Overflow Alarms: How They Work',
             'description': 'How a water tank level sensor works, why live level on your phone beats checking the roof, and how low-level and overflow alerts prevent dry tanks and wasted water.',
             'keywords': 'water tank level monitoring, water level sensor, tank overflow alarm, low water alarm, water level indicator, rooftop tank monitoring UAE, smart water tank',
             'intro': 'Rooftop and underground tanks are out of sight &mdash; until they overflow or run dry. A level sensor with phone alerts tells you what is happening in the tank at any moment.',
@@ -147,3 +154,5 @@ ARTICLES = [
         },
     },
 ]
+
+ARTICLES += GUIDES_2

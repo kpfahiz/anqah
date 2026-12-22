@@ -137,7 +137,7 @@ def article_page(a, lang):
     switch_href = f'../../blog/{a["slug"]}.html' if lang == 'ar' else f'../ar/blog/{a["slug"]}.html'
     body = ''.join(f'<h2>{h}</h2>{html}' for h, html in c['sections'])
     more = ''.join(card(o, lang, f'{o["slug"]}.html') for o in ARTICLES if o['slug'] != a['slug'])
-    return head(lang, root, f'{c["title"]} | Anqah Tech', c['description'], c['keywords'], url, a['slug'], image, ld, 'article') + f'''
+    return head(lang, root, f'{c.get("seo_title", c["title"])} | Anqah Tech', c['description'], c['keywords'], url, a['slug'], image, ld, 'article') + f'''
 <body class="pd-page">
 {header(lang, root, switch_href, active='../blog/')}
 

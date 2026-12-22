@@ -9,7 +9,7 @@ SERVICES = [
         'slug': 'web-development', 'region': 'all', 'num': '01', 'related': None,
         'en': {
             'name': 'Web Design &amp; Development',
-            'title': 'Website Design &amp; Development Company in UAE, KSA &amp; India | Anqah Tech',
+            'title': 'Website Design &amp; Development in UAE, KSA &amp; India | Anqah Tech',
             'description': 'Website design and development in Abu Dhabi, Dubai, Riyadh and India: fast, mobile-friendly, SEO-ready business websites and web applications in English and Arabic.',
             'keywords': 'website development UAE, web design Abu Dhabi, web design Dubai, website company Riyadh, web development India, Arabic website design, web application development',
             'h1': 'Website design &amp; development',
@@ -144,7 +144,7 @@ SERVICES = [
         'slug': 'pos-systems', 'region': 'all', 'num': '04', 'related': 'sello',
         'en': {
             'name': 'POS Systems &amp; Business Solutions',
-            'title': 'POS Systems for Retail &amp; Restaurants in UAE, KSA &amp; India | Anqah Tech',
+            'title': 'Retail &amp; Restaurant POS Systems in UAE, KSA &amp; India | Anqah Tech',
             'description': 'POS systems for supermarkets, shops, restaurants and cafés in UAE, KSA &amp; India: software, POS machines, VAT/GST setup, installation and support.',
             'keywords': 'POS system UAE, POS system Abu Dhabi, POS system Dubai, restaurant POS UAE, retail POS system, POS system Saudi Arabia, billing software India, cashier system, ERP for retail',
             'h1': 'POS systems &amp; business solutions',
@@ -279,7 +279,7 @@ SERVICES = [
         'slug': 'access-control', 'region': 'uae', 'num': '07', 'related': None,
         'en': {
             'name': 'Access Control &amp; Time Attendance',
-            'title': 'Access Control &amp; Time Attendance Systems in Abu Dhabi &amp; UAE | Anqah Tech',
+            'title': 'Access Control &amp; Attendance Systems in Abu Dhabi, UAE | Anqah Tech',
             'description': 'Biometric and card access control, time attendance machines and intercom systems for offices, schools, warehouses and buildings in Abu Dhabi, Dubai and the UAE.',
             'keywords': 'access control system Abu Dhabi, access control Dubai, time attendance system UAE, biometric attendance machine, fingerprint attendance UAE, door access control, intercom installation UAE',
             'h1': 'Access control &amp; time attendance',
@@ -324,7 +324,7 @@ SERVICES = [
         'slug': 'network-solutions', 'region': 'uae', 'num': '08', 'related': None,
         'en': {
             'name': 'WiFi, GSM &amp; Network Solutions',
-            'title': 'WiFi, Network Cabling &amp; GSM Signal Solutions in Abu Dhabi &amp; UAE | Anqah Tech',
+            'title': 'WiFi &amp; Network Cabling in Abu Dhabi, Dubai &amp; UAE | Anqah Tech',
             'description': 'Office and villa WiFi, structured network cabling, fibre and GSM mobile signal solutions in Abu Dhabi, Dubai and across the UAE.',
             'keywords': 'WiFi installation Abu Dhabi, network cabling Dubai, structured cabling UAE, villa WiFi coverage, mesh WiFi installation, GSM signal booster UAE, network installation Abu Dhabi',
             'h1': 'WiFi, GSM &amp; network solutions',
@@ -369,7 +369,7 @@ SERVICES = [
         'slug': 'home-automation', 'region': 'uae', 'num': '09', 'related': 'water-monitoring',
         'en': {
             'name': 'Home, Gate &amp; AC Automation',
-            'title': 'Smart Home, Gate &amp; AC Automation in Abu Dhabi, Dubai &amp; UAE | Anqah Tech',
+            'title': 'Smart Home &amp; Gate Automation in Abu Dhabi &amp; Dubai | Anqah Tech',
             'description': 'Control gates, AC, lights and sensors from your phone. Smart home automation for villas and apartments in Abu Dhabi, Dubai and across the UAE.',
             'keywords': 'home automation Abu Dhabi, smart home Dubai, villa automation UAE, automatic gate installation Abu Dhabi, AC automation, smart lighting UAE, IoT home automation',
             'h1': 'Home, gate &amp; AC automation',
@@ -414,7 +414,7 @@ SERVICES = [
         'slug': 'automobile-solutions', 'region': 'uae', 'num': '10', 'related': None,
         'en': {
             'name': 'Automobile Solutions',
-            'title': 'GPS Tracking, Dash Cams &amp; Fleet Solutions in Abu Dhabi &amp; UAE | Anqah Tech',
+            'title': 'GPS Tracking, Dash Cams &amp; Fleet Systems in UAE | Anqah Tech',
             'description': 'GPS vehicle tracking, dash cameras and fleet technology for companies and personal vehicles in Abu Dhabi, Dubai and across the UAE.',
             'keywords': 'GPS tracking Abu Dhabi, vehicle tracking UAE, fleet tracking Dubai, dash cam installation Abu Dhabi, fleet management UAE, car GPS tracker UAE',
             'h1': 'Automobile solutions',
@@ -459,7 +459,7 @@ SERVICES = [
         'slug': 'electrical-services', 'region': 'uae', 'num': '11', 'related': None,
         'en': {
             'name': 'Electrical Services',
-            'title': 'Electrical Wiring, Sensors &amp; Automation Services in Abu Dhabi &amp; UAE | Anqah Tech',
+            'title': 'Electrical Wiring &amp; Sensors in Abu Dhabi, Dubai &amp; UAE | Anqah Tech',
             'description': 'Electrical wiring, sensor installation and automated electrical systems for homes, villas and businesses in Abu Dhabi, Dubai and across the UAE.',
             'keywords': 'electrical services Abu Dhabi, electrician Abu Dhabi, electrical wiring Dubai, sensor installation UAE, smart switch installation, electrical maintenance UAE',
             'h1': 'Electrical services',
@@ -504,7 +504,7 @@ SERVICES = [
         'slug': 'amc', 'region': 'uae', 'num': '12', 'related': None,
         'en': {
             'name': 'Annual Maintenance Contracts',
-            'title': 'IT, CCTV &amp; Network Annual Maintenance Contracts (AMC) in Abu Dhabi &amp; UAE | Anqah Tech',
+            'title': 'IT, CCTV &amp; Network AMC in Abu Dhabi, Dubai &amp; UAE | Anqah Tech',
             'description': 'Annual maintenance contracts for IT, CCTV, networks and POS in Abu Dhabi, Dubai and the UAE: preventive visits, on-site support and priority response.',
             'keywords': 'AMC Abu Dhabi, IT AMC UAE, CCTV maintenance contract Abu Dhabi, network maintenance Dubai, POS maintenance UAE, annual maintenance contract IT',
             'h1': 'Annual maintenance contracts',
@@ -605,7 +605,7 @@ UI = {
         'cta_h': 'Talk to us about {name}', 'cta_p': 'Tell us what you need &mdash; our team replies within 24 hours.',
         'wa': "Hello Anqah Tech, I'm interested in {name}. Please share more details.", 'quote': 'Get a quote',
         'other': 'Other services', 'all': 'All services',
-        'hub_title': 'IT, Security, POS &amp; Automation Services in UAE, KSA &amp; India | Anqah Tech',
+        'hub_title': 'IT, Security &amp; POS Services in UAE, KSA &amp; India | Anqah Tech',
         'hub_desc': 'Web and app development, POS systems, CCTV, access control, networks, IT support, automation and maintenance from one team in the UAE, KSA &amp; India.',
         'hub_h1': 'Our services', 'hub_lead': 'Software, security and automation for businesses, schools and homes &mdash; designed, installed and supported by one team in Abu Dhabi.',
         'hw_h': 'POS hardware we supply', 'pk_h': 'POS packages', 'incl': 'Every POS package includes',
