@@ -6,7 +6,7 @@ import json
 from html import escape, unescape
 from urllib.parse import quote
 
-from build_product_pages import PHONE, PRODUCTS, ROOT, SITE, UI as PUI, WA_ICON, WHATSAPP, footer, header, localize, logo_tile, text_only
+from build_product_pages import PHONE, PRODUCTS, ROOT, SITE, UI as PUI, WA_ICON, WHATSAPP, footer, guides_section, header, localize, logo_tile, text_only
 from service_content import PORTFOLIO, POS_MACHINES, SERVICES, UI
 
 ALL = SERVICES + [POS_MACHINES]
@@ -247,7 +247,7 @@ def service_page(s, lang):
             <header class="sec-head reveal"><span class="num">// 05</span><div><h2>{t['other']}</h2></div></header>
             <nav class="sv-links reveal">{links}</nav>
         </section>
-    </main>
+{guides_section(GUIDES.get(slug, ()), '06', lang)}    </main>
 ''' + tail(lang, root, switch_href)
 
 
@@ -285,6 +285,16 @@ def hub_page(lang):
 {portfolio_block(lang, root, 'WORK')}
     </main>
 ''' + tail(lang, root, switch_href)
+
+
+# Guides shown on each service page (slugs from blog_content.py)
+GUIDES = {
+    'pos-systems': ('restaurant-pos-system-uae', 'pos-software-saudi-arabia', 'supermarket-retail-pos-guide'),
+    'pos-machines': ('restaurant-pos-system-uae', 'pos-software-saudi-arabia', 'supermarket-retail-pos-guide'),
+    'access-control': ('time-attendance-system-guide',),
+    'home-automation': ('water-tank-level-monitoring',),
+    'electrical-services': ('automatic-school-bell-system',),
+}
 
 
 def main():

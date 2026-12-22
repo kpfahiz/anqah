@@ -8,6 +8,7 @@ from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote
 
+from blog_content import ARTICLES
 from product_content_ar import AR, UI
 from product_sello_retail import SELLO_RETAIL, SELLO_RETAIL_AR
 from product_tapin import TAPIN, TAPIN_AR
@@ -330,6 +331,20 @@ def localize(p, lang):
     out = {**p, **{k: v for k, v in ar.items() if k != 'seo'}}
     out['seo'] = {**p['seo'], **ar['seo']}
     return out
+
+
+def guides_section(slugs, num, lang):
+    """Links to related guides. Product and service pages are both one folder below the language root."""
+    links = ''.join(f'<a href="../blog/{a["slug"]}.html">{a[lang]["title"]} <span class="arr">&rarr;</span></a>'
+                    for a in ARTICLES if a['slug'] in slugs)
+    if not links:
+        return ''
+    return f'''
+        <section class="section">
+            <header class="sec-head reveal"><span class="num">// {num}</span><div><h2>{UI[lang]['rel_guides']}</h2></div></header>
+            <nav class="sv-links reveal" aria-label="{UI[lang]['rel_guides']}">{links}</nav>
+        </section>
+'''
 
 
 def page_url(slug, lang):
@@ -680,6 +695,7 @@ def page(base, lang):
     n = lambda: f'{next(counter):02d}'
     gallery = ''.join(
         fn(p, n, lang, root) for key, fn in (('gallery', gallery_section), ('platforms', platforms_section), ('hardware', hardware_section), ('tabs', tabs_section), ('photos', photos_section)) if p.get(key))
+    guides = [a['slug'] for a in ARTICLES if p['slug'] in (a['product'], *a.get('also', []))]
     seo = p['seo']
     title = unescape(seo['title'])
     desc = unescape(seo['description'])  # escaped again on output
@@ -809,7 +825,7 @@ def page(base, lang):
             <header class="sec-head reveal"><span class="num">// {n()}</span><div><h2>{t['faq']}</h2></div></header>
             <div class="faq reveal">{faq}</div>
         </section>
-
+{guides_section(guides, n(), lang)}
         <section class="section">
             <div class="pd-cta hud reveal">
                 <div>
